@@ -8,6 +8,8 @@
  * CODE_RUNNER=judge0  – sends code to a Judge0 server (JUDGE0_URL), e.g.
  *                     https://judge0-ce.p.rapidapi.com with JUDGE0_KEY set,
  *                     or a self-hosted Judge0 URL. Use this in production.
+ * CODE_RUNNER=jdoodle – sends code to JDoodle's compiler API (free plan) using
+ *                     JDOODLE_CLIENT_ID + JDOODLE_CLIENT_SECRET.
  *
  * Candidate code is NEVER executed directly on the host.
  */
@@ -299,6 +301,87 @@ const runJudge0 = async (
 };
 
 /* ------------------------------------------------------------------ */
+/* JDoodle runner (free plan: limited credits per day, 1 credit/test)   */
+/* ------------------------------------------------------------------ */
+const JDOODLE_LANG: Record<Language, { language: string; versionIndex: string }> = {
+  python: { language: "python3", versionIndex: "4" },
+  javascript: { language: "nodejs", versionIndex: "4" },
+  cpp: { language: "cpp17", versionIndex: "1" },
+  java: { language: "java", versionIndex: "4" },
+};
+
+const jdoodleOnce = async (language: Language, code: string, stdin: string, versionIndex: string) => {
+  const { data } = await axios.post(
+    "https://api.jdoodle.com/v1/execute",
+    {
+      clientId: process.env.JDOODLE_CLIENT_ID,
+      clientSecret: process.env.JDOODLE_CLIENT_SECRET,
+      script: code,
+      stdin,
+      language: JDOODLE_LANG[language].language,
+      versionIndex,
+      compileOnly: false,
+    },
+    { timeout: 30000, validateStatus: () => true }
+  );
+  return data as {
+    output?: string;
+    error?: string;
+    statusCode?: number;
+    isCompiled?: boolean;
+    isExecutionSuccess?: boolean;
+  };
+};
+
+const runJdoodle = async (
+  language: Language,
+  code: string,
+  tests: TestCase[]
+): Promise<TestResult[]> => {
+  if (!process.env.JDOODLE_CLIENT_ID || !process.env.JDOODLE_CLIENT_SECRET) {
+    return tests.map(() => ({
+      status: "runner_error",
+      stdout: "",
+      stderr: "JDOODLE_CLIENT_ID / JDOODLE_CLIENT_SECRET are not configured",
+    }));
+  }
+  const results: TestResult[] = [];
+  // Sequential: keeps us inside the free plan's rate limit.
+  for (const t of tests) {
+    try {
+      let data = await jdoodleOnce(language, code, t.input, JDOODLE_LANG[language].versionIndex);
+      // Fall back to the default version if the configured one is not offered.
+      if (data.error && /version/i.test(data.error)) {
+        data = await jdoodleOnce(language, code, t.input, "0");
+      }
+      if (data.error || (data.statusCode && data.statusCode !== 200)) {
+        // auth failure, daily credit limit, etc. -> not the candidate's fault
+        const msg = `JDoodle error: ${data.statusCode || ""} ${data.error || ""}`.trim();
+        results.push({ status: "runner_error", stdout: "", stderr: msg });
+        continue;
+      }
+      const output = String(data.output ?? "").slice(0, MAX_OUTPUT);
+      if (/JDoodle - (Timeout|output Limit exceeded)/i.test(output)) {
+        results.push({ status: "timeout", stdout: output, stderr: "" });
+      } else if (data.isCompiled === false) {
+        results.push({ status: "compile_error", stdout: "", stderr: output.slice(0, 4000) });
+      } else if (data.isExecutionSuccess === false) {
+        results.push({ status: "runtime_error", stdout: output, stderr: output.slice(0, 4000) });
+      } else {
+        results.push({
+          status: sameOutput(output, t.output) ? "passed" : "wrong_answer",
+          stdout: output,
+          stderr: "",
+        });
+      }
+    } catch (error: any) {
+      results.push({ status: "runner_error", stdout: "", stderr: `JDoodle error: ${error.message}` });
+    }
+  }
+  return results;
+};
+
+/* ------------------------------------------------------------------ */
 export const runTests = async (
   language: Language,
   code: string,
@@ -310,7 +393,8 @@ export const runTests = async (
   }
   if (code.length > MAX_CODE_LEN) throw new Error("Code is too long");
   if (tests.length === 0) return [];
-  return (process.env.CODE_RUNNER || "docker") === "judge0"
-    ? runJudge0(language, code, tests)
-    : runDocker(language, code, tests);
+  const runner = process.env.CODE_RUNNER || "docker";
+  if (runner === "jdoodle") return runJdoodle(language, code, tests);
+  if (runner === "judge0") return runJudge0(language, code, tests);
+  return runDocker(language, code, tests);
 };
