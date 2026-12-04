@@ -22,7 +22,7 @@ export const shortlistedEmail = (
   o: Base & { resumeScore: number; link: string; durationMin: number; validDays: number }
 ) =>
   brandLayout({
-    preheader: `Great news — you're shortlisted for ${o.jobTitle}. Your Online Assessment is ready.`,
+    preheader: `Great news! You're shortlisted for ${o.jobTitle}. Your Online Assessment is ready.`,
     badge: { label: "Resume shortlisted", color: "#4f46e5" },
     heading: `🎉 You're shortlisted for ${esc(o.jobTitle)}`,
     greetingName: o.name,
@@ -38,10 +38,10 @@ ${detailsBox([
 ])}
 <p style="margin:0 0 8px;font-size:15px;font-weight:700;color:#0f172a">What's in the assessment</p>
 <ul style="margin:0 0 4px;padding-left:20px;color:#334155">
-  <li><b>Technical MCQs</b> — based on the skills in the job description</li>
-  <li><b>Aptitude MCQs</b> — percentages, ratios, time &amp; work, probability</li>
-  <li><b>Logical Reasoning MCQs</b> — series, puzzles, coding-decoding</li>
-  <li><b>2 DSA coding problems</b> — solve in Python, JavaScript, C++ or Java</li>
+  <li><b>Technical MCQs</b>: based on the skills in the job description</li>
+  <li><b>Aptitude MCQs</b>: percentages, ratios, time &amp; work, probability</li>
+  <li><b>Logical Reasoning MCQs</b>: series, puzzles, coding-decoding</li>
+  <li><b>2 DSA coding problems</b>: solve in Python, JavaScript, C++ or Java</li>
 </ul>
 ${stepsList("What happens next", [
   "Click <b>Start Online Assessment</b> below when you are ready. The timer starts only when you click <b>Start</b>.",
@@ -67,22 +67,22 @@ export const resumeRejectedEmail = (o: Base) =>
 <p style="margin:0 0 12px">After carefully reviewing your resume against the requirements of this role, we have decided <b>not to move forward</b> with your application at this time. This decision is specific to this position and the skills it needs right now.</p>
 ${stepsList("How to improve your chances next time", [
   "Run your resume through our free <b>AI Resume Analyzer</b> to get an ATS score and specific suggestions.",
-  "Tailor your resume to each job — mention the tools, skills and keywords from the job description.",
+  "Tailor your resume to each job. Mention the tools, skills and keywords from the job description.",
   "Keep your HireHeaven profile and skills up to date so recruiters can find you.",
 ])}
-${callout("New roles are posted every day. Don't give up — the right opportunity could be just one application away! 💪", "#16a34a", "#f0fdf4")}`,
+${callout("New roles are posted every day. Don't give up. The right opportunity could be just one application away! 💪", "#16a34a", "#f0fdf4")}`,
     cta: { label: "Browse more jobs", url: `${(process.env.Frontend_Url || "").replace(/\/$/, "")}/jobs` },
     footerNote: `You received this email because you applied for ${esc(o.jobTitle)} on HireHeaven.`,
   });
 
-/* 3a. OA passed — interview booked automatically */
+/* 3a. OA passed, interview booked automatically */
 export const oaPassedInterviewEmail = (
   o: Base & { score: number; whenIso: string; durationMin: number; link: string; manageUrl?: string }
 ) =>
   brandLayout({
     preheader: `You cleared the OA with ${o.score}/100. Your interview is on ${fmtDate(o.whenIso)}.`,
     badge: { label: "Interview scheduled", color: "#16a34a" },
-    heading: `✅ You cleared the Online Assessment — your interview is scheduled`,
+    heading: `✅ You cleared the Online Assessment and your interview is scheduled`,
     greetingName: o.name,
     body: `
 <p style="margin:0 0 12px">Congratulations! You scored <b>${o.score}/100</b> in the Online Assessment for <b>${jobLabel(o)}</b> and have been selected for the <b>Interview round</b>.</p>
@@ -92,7 +92,7 @@ ${detailsBox([
   ["OA score", `${o.score}/100`],
   ["Date &amp; time", fmtDate(o.whenIso)],
   ["Duration", `${o.durationMin} minutes`],
-  ["Format", "Video call on Jitsi Meet (opens in your browser — no app needed)"],
+  ["Format", "Video call on Jitsi Meet (opens in your browser, no app needed)"],
 ])}
 ${stepsList("How to prepare", [
   "Join <b>5 minutes early</b> using the <b>Join Interview</b> button below. Allow camera and microphone access when your browser asks.",
@@ -100,13 +100,13 @@ ${stepsList("How to prepare", [
   "Be ready to discuss your resume, your projects and the solutions you wrote in the assessment.",
   "Keep a copy of your resume and a pen &amp; paper nearby.",
 ])}
-${callout("If the time doesn't work for you, the recruiter may reschedule — you'll get a new email with the updated time. Keep this email; the meeting link stays the same.")}`,
+${callout("If the time doesn't work for you, the recruiter may reschedule and you'll get a new email with the updated time. Keep this email; the meeting link stays the same.")}`,
     cta: { label: "Join Interview", url: o.link },
     secondaryLink: o.manageUrl ? { label: "View interview details", url: o.manageUrl } : undefined,
     footerNote: `You received this email because you took the Online Assessment for ${esc(o.jobTitle)} on HireHeaven.`,
   });
 
-/* 3b. OA passed — fallback when no slot could be booked: candidate picks */
+/* 3b. OA passed, fallback when no slot could be booked: candidate picks */
 export const oaPassedEmail = (o: Base & { score: number; link: string }) =>
   brandLayout({
     preheader: `You cleared the OA with ${o.score}/100. Choose your interview time.`,
@@ -145,11 +145,11 @@ ${detailsBox([
 ])}
 <p style="margin:0 0 12px">Unfortunately your score is below what's required for this role, so we won't be moving forward with your application this time.</p>
 ${stepsList("Keep growing", [
-  "Practise DSA problems daily (arrays, strings, hashing, sorting, recursion) — consistency beats cramming.",
+  "Practise DSA problems daily (arrays, strings, hashing, sorting, recursion). Consistency beats cramming.",
   "Brush up on quantitative aptitude and logical reasoning with timed practice sets.",
   "Revise the core technologies listed in job descriptions you're interested in.",
 ])}
-${callout("Every assessment makes you better prepared for the next one. Keep applying — we're rooting for you! 🚀", "#16a34a", "#f0fdf4")}`,
+${callout("Every assessment makes you better prepared for the next one. Keep applying. We're rooting for you! 🚀", "#16a34a", "#f0fdf4")}`,
     cta: { label: "Explore other jobs", url: `${(process.env.Frontend_Url || "").replace(/\/$/, "")}/jobs` },
     footerNote: `You received this email because you took the Online Assessment for ${esc(o.jobTitle)} on HireHeaven.`,
   });
@@ -166,12 +166,12 @@ export const oaTerminatedEmail = (o: Base & { warnings: number }) =>
 ${detailsBox([
   ["Position", jobLabel(o)],
   ["Warnings given", `${o.warnings} of ${o.warnings}`],
-  ["Result", "Disqualified — not moving forward"],
+  ["Result", "Disqualified (not moving forward)"],
 ])}
 <p style="margin:0 0 8px;font-size:15px;font-weight:700;color:#0f172a">Rules that are monitored during the assessment</p>
 <ul style="margin:0 0 4px;padding-left:20px;color:#334155">
   <li>Your face must stay clearly visible in the camera for the whole test</li>
-  <li>Only one person may be visible — no one else in the room</li>
+  <li>Only one person may be visible. No one else in the room</li>
   <li>No switching tabs or windows, and the test must stay in full-screen mode</li>
   <li>The camera must stay on</li>
 </ul>
@@ -201,7 +201,7 @@ export const interviewScheduledEmail = (o: {
   };
 }) =>
   brandLayout({
-    preheader: `${o.forRecruiter.candidateName || o.forRecruiter.candidateEmail} — interview on ${fmtDate(o.whenIso)}.`,
+    preheader: `${o.forRecruiter.candidateName || o.forRecruiter.candidateEmail}, interview on ${fmtDate(o.whenIso)}.`,
     badge: { label: "New interview", color: "#4f46e5" },
     heading: `📅 Interview scheduled for ${esc(o.jobTitle)}`,
     greetingName: o.forRecruiter.recruiterName,
@@ -217,7 +217,7 @@ ${detailsBox([
 ])}
 ${stepsList("Before the interview", [
   "Review the candidate's resume, AI screening report and OA breakdown on the job page.",
-  "Need a different time? Open the job page and click <b>Reschedule</b> — the candidate is emailed automatically.",
+  "Need a different time? Open the job page and click <b>Reschedule</b> and the candidate is emailed automatically.",
   "Join a few minutes early. Jitsi may ask the first participant to sign in (Google/GitHub) to start the meeting.",
 ])}`,
     cta: { label: "Join Interview", url: o.link },

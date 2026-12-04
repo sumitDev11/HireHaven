@@ -56,7 +56,7 @@ const facts = [
 
 const values = [
   { icon: Scale, title: "Fair by design", description: "Every candidate is screened against the same job description and graded the same way.", tone: "from-blue-500 to-indigo-600" },
-  { icon: Zap, title: "Fast feedback", description: "Candidates hear back at each stage automatically — no more applying into a void.", tone: "from-amber-400 to-orange-500" },
+  { icon: Zap, title: "Fast feedback", description: "Candidates hear back at each stage automatically. No more applying into a void.", tone: "from-amber-400 to-orange-500" },
   { icon: ShieldCheck, title: "Integrity first", description: "Camera and tab monitoring keep online assessments honest for everyone.", tone: "from-emerald-500 to-teal-600" },
   { icon: Heart, title: "Human at the core", description: "AI does the busywork so recruiters can spend their time talking to people.", tone: "from-pink-500 to-rose-600" },
 ];
@@ -71,7 +71,7 @@ const recruiterPerks = [
   "AI shortlists applicants against your job description",
   "Auto-generated, proctored assessments with auto-grading",
   "Interviews booked into open slots with a meeting link",
-  "Reschedule in one click — the candidate is emailed for you",
+  "Reschedule in one click and the candidate is emailed for you",
 ];
 
 const steps = [
@@ -231,7 +231,7 @@ const About = () => {
                 </span>
               </h1>
               <p className="animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300 fill-mode-both mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-                HireHeaven connects job seekers and recruiters through one AI-powered pipeline — from the first
+                HireHeaven connects job seekers and recruiters through one AI-powered pipeline, from the first
                 application to the final offer, with every step automated, fair and transparent.
               </p>
               <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 delay-500 fill-mode-both mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
@@ -280,7 +280,7 @@ const About = () => {
               <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-8">
                 <Quote size={28} className="text-indigo-300" />
                 <p className="mt-2 text-lg font-semibold leading-snug md:text-xl">
-                  Great people shouldn&apos;t get lost in a pile of resumes — and recruiters shouldn&apos;t spend their
+                  Great people shouldn&apos;t get lost in a pile of resumes, and recruiters shouldn&apos;t spend their
                   week sending emails.
                 </p>
               </div>
@@ -296,7 +296,7 @@ const About = () => {
               </p>
               <p>
                 We built HireHeaven to fix both sides at once: AI reads every resume against the job, a proctored
-                assessment measures real skill, and interviews are booked automatically — with everyone kept in the
+                assessment measures real skill, and interviews are booked automatically, with everyone kept in the
                 loop by email at each step.
               </p>
             </div>

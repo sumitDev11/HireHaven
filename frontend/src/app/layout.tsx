@@ -6,9 +6,9 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { AppProvider } from "@/context/AppContext";
 
 export const metadata: Metadata = {
-  title: "HireHavene AI - Smart Job Portal & Career Platform",
+  title: "HireHeaven - Smart Job Portal & Career Platform",
   description:
-    "HireHavene AI is a smart job portal offering AI-powered resume analysis, personalized career guidance, and tailored job recommendations.",
+    "HireHeaven is a smart job portal offering AI-powered resume analysis, personalized career guidance, and tailored job recommendations.",
 };
 
 export default function RootLayout({

@@ -11,7 +11,7 @@ const steps = [
   {
     icon: Send,
     title: "Apply in one click",
-    description: "Find a role you like and hit Easy Apply — our AI screens your resume instantly.",
+    description: "Find a role you like and hit Easy Apply and our AI screens your resume instantly.",
   },
   {
     icon: ClipboardCheck,
@@ -21,7 +21,7 @@ const steps = [
   {
     icon: CalendarCheck,
     title: "Interview & get hired",
-    description: "Your interview is scheduled automatically — join the video call and land the offer.",
+    description: "Your interview is scheduled automatically. Join the video call and land the offer.",
   },
 ];
 
@@ -35,7 +35,7 @@ const HowItWorks = () => {
           icon={Route}
           title="How it"
           highlight="works"
-          subtitle="From sign-up to offer letter — HireHeaven handles the busywork so you can focus on landing the job."
+          subtitle="From sign-up to offer letter, HireHeaven handles the busywork so you can focus on landing the job."
         />
         <div className="mt-14">
           <StepsTimeline steps={steps} />

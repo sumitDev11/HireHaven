@@ -128,7 +128,7 @@ const JobPage = () => {
             <UserCog size={16} /> You posted this job
           </p>
           <p className="mt-1 text-muted-foreground">
-            {jobApplications.length} application{jobApplications.length === 1 ? "" : "s"} so far — manage them below.
+            {jobApplications.length} application{jobApplications.length === 1 ? "" : "s"} so far. Manage them below.
           </p>
         </div>
       );
@@ -252,7 +252,7 @@ const JobPage = () => {
 
               <div className="mt-4 divide-y divide-slate-100 dark:divide-white/5">
                 <Fact icon={Users} label="Openings" value={`${Number(job.openings)} position${Number(job.openings) === 1 ? "" : "s"}`} />
-                <Fact icon={MapPin} label="Location" value={job.location || "—"} />
+                <Fact icon={MapPin} label="Location" value={job.location || "Not specified"} />
                 <Fact icon={Laptop} label="Work mode" value={job.work_location} />
                 <Fact icon={CalendarDays} label="Posted" value={new Date(job.created_at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })} />
               </div>
@@ -293,7 +293,7 @@ const JobPage = () => {
               </div>
             </div>
 
-            {/* pipeline summary — also works as filter tabs */}
+            {/* pipeline summary, also works as filter tabs */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
               {(["All", ...APPLICATION_STATUSES] as string[]).map((s) => {
                 const count = s === "All" ? jobApplications.length : jobApplications.filter((a) => a.status === s).length;

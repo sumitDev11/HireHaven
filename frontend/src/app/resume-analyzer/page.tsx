@@ -24,7 +24,7 @@ const features = [
   { icon: ShieldCheck, title: "ATS compatibility score", description: "An instant 0–100 score showing how well your resume passes Applicant Tracking Systems." },
   { icon: Target, title: "Detailed breakdown", description: "See how you score on formatting, keywords, structure and readability." },
   { icon: Sparkles, title: "Actionable suggestions", description: "Prioritised, specific fixes that make your resume stronger." },
-  { icon: Clock, title: "Results in seconds", description: "Your full analysis is ready in under a minute — no waiting." },
+  { icon: Clock, title: "Results in seconds", description: "Your full analysis is ready in under a minute. No waiting." },
 ];
 
 const steps = [

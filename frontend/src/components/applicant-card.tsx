@@ -189,7 +189,7 @@ const ApplicantCard = ({
           <ScoreBar label="Online Assessment" score={app.oa_score} mark={passMark} />
         ) : app.status === "Shortlisted" ? (
           <p className="text-xs text-muted-foreground">
-            {app.oa_started_at ? "OA in progress…" : "OA link sent — waiting for candidate"}
+            {app.oa_started_at ? "OA in progress…" : "OA link sent, waiting for candidate"}
           </p>
         ) : null}
       </div>
@@ -203,7 +203,7 @@ const ApplicantCard = ({
                   📅 Interview: <b>{formatDateTime(app.interview_at)}</b>
                 </>
               ) : (
-                <>⏳ Passed the OA — no interview time yet</>
+                <>⏳ Passed the OA, no interview time yet</>
               )}
             </span>
             <div className="flex items-center gap-4">
@@ -276,7 +276,7 @@ const ApplicantCard = ({
         <div className="mt-3">
           {app.proctor_terminated ? (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300 px-3 py-1 text-xs font-semibold">
-              <ShieldX size={13} /> OA terminated — repeated proctoring violations
+              <ShieldX size={13} /> OA terminated: repeated proctoring violations
             </span>
           ) : (app.proctor_warnings ?? 0) > 0 ? (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300 px-3 py-1 text-xs font-semibold">
@@ -285,7 +285,7 @@ const ApplicantCard = ({
             </span>
           ) : (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300 px-3 py-1 text-xs font-semibold">
-              <ShieldCheck size={13} /> Clean proctoring — no warnings
+              <ShieldCheck size={13} /> Clean proctoring: no warnings
             </span>
           )}
         </div>
@@ -327,7 +327,7 @@ const ApplicantCard = ({
                       </a>
                     ) : (
                       <span className="h-12 w-16 shrink-0 rounded border bg-background flex items-center justify-center text-muted-foreground">
-                        —
+                        -
                       </span>
                     )}
                     <div className="min-w-0">

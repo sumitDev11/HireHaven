@@ -164,7 +164,7 @@ export const processApplication = async (applicationId: number) => {
 
     sendMail(
       app.applicant_email,
-      `🎉 You're shortlisted for ${app.title} — Online Assessment inside`,
+      `🎉 You're shortlisted for ${app.title}: Online Assessment inside`,
       shortlistedEmail({
         ...who,
         resumeScore: result.score,
@@ -481,7 +481,7 @@ export const autoScheduleInterview = async (applicationId: number, oaScore?: num
       };
       sendMail(
         app.applicant_email,
-        `✅ You cleared the OA — interview on ${fmtShort(iso)} (${app.title})`,
+        `✅ You cleared the OA! Interview on ${fmtShort(iso)} (${app.title})`,
         oaPassedInterviewEmail({
           ...mail,
           name: app.candidate_name,
@@ -492,7 +492,7 @@ export const autoScheduleInterview = async (applicationId: number, oaScore?: num
       if (app.recruiter_email) {
         sendMail(
           app.recruiter_email,
-          `📅 Interview scheduled: ${app.candidate_name || app.applicant_email} — ${app.title}`,
+          `📅 Interview scheduled: ${app.candidate_name || app.applicant_email} | ${app.title}`,
           interviewScheduledEmail({
             ...mail,
             forRecruiter: {
@@ -540,7 +540,7 @@ export const finishAssessment = async (
     )}, status = 'Rejected' WHERE application_id = ${applicationId}`;
     sendMail(
       app.applicant_email,
-      `Your Online Assessment was terminated — ${app.title}`,
+      `Your Online Assessment was terminated | ${app.title}`,
       oaTerminatedEmail({ ...who, warnings: MAX_PROCTOR_WARNINGS })
     );
     return { passed: false, passMark: app.oa_pass_mark };
@@ -565,7 +565,7 @@ export const finishAssessment = async (
     if (!scheduled) {
       sendMail(
         app.applicant_email,
-        `✅ You cleared the Online Assessment — ${app.title}`,
+        `✅ You cleared the Online Assessment | ${app.title}`,
         oaPassedEmail({ ...who, score, link: `${frontendUrl()}/interview/${interviewToken}` })
       );
     }
@@ -575,7 +575,7 @@ export const finishAssessment = async (
     )}, status = 'Rejected' WHERE application_id = ${applicationId}`;
     sendMail(
       app.applicant_email,
-      `Your Online Assessment result — ${app.title}`,
+      `Your Online Assessment result | ${app.title}`,
       oaFailedEmail({ ...who, score, passMark: app.oa_pass_mark })
     );
   }

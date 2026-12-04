@@ -235,7 +235,7 @@ const JobCategories = () => {
             </span>
           </h2>
           <p className="mt-3 text-muted-foreground max-w-xl mx-auto">
-            Explore roles across top industries — drag, swipe or use the arrows.
+            Explore roles across top industries. Drag, swipe or use the arrows.
           </p>
         </div>
 

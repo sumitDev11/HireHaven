@@ -404,13 +404,13 @@ export const updateApplication = TryCatch(
       WHERE j.job_id = ${application.job_id}`;
 
     const subjects: Record<string, string> = {
-      Hired: `🎉 Congratulations! You're hired — ${job.title}`,
+      Hired: `🎉 Congratulations! You're hired | ${job.title}`,
       Rejected: `Update on your application for ${job.title}`,
-      Shortlisted: `⭐ You've been shortlisted — ${job.title}`,
+      Shortlisted: `⭐ You've been shortlisted | ${job.title}`,
     };
     const message = {
       to: application.applicant_email,
-      subject: subjects[req.body.status] || `Application update — ${job.title}`,
+      subject: subjects[req.body.status] || `Application update | ${job.title}`,
       html: applicationStatusUpdateTemplate({
         name: extra?.candidate_name,
         jobTitle: job.title,

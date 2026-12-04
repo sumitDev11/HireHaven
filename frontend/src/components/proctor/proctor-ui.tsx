@@ -82,7 +82,7 @@ export const CameraCheck = ({
         <ShieldAlert size={18} className="text-blue-600" /> Proctored assessment
       </p>
       <p className="mt-1 text-xs text-muted-foreground">
-        Your camera stays on during the test. Face detection runs in your browser — video is not
+        Your camera stays on during the test. Face detection runs in your browser. Video is not
         recorded. A few photos are saved only if a rule is broken.
       </p>
 
@@ -203,7 +203,7 @@ export const WarningModal = ({
           onClick={onClose}
           className="mt-6 w-full h-11 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold"
         >
-          I understand — continue
+          I understand, continue
         </button>
       </div>
     </div>

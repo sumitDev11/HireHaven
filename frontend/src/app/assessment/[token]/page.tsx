@@ -235,7 +235,7 @@ const AssessmentPage = () => {
     }
   };
   // (After a refresh the candidate must pass the camera check again and click
-  //  "Resume" — camera and full-screen both need a fresh user permission.)
+  //  "Resume", camera and full-screen both need a fresh user permission.)
 
   /* ---------- persist answers locally ---------- */
   useEffect(() => {
@@ -271,9 +271,9 @@ const AssessmentPage = () => {
       submittedRef.current = true;
       setSubmitting(true);
       setConfirmOpen(false);
-      if (reason === "time") toast("Time is up — submitting your answers…", { icon: "⏰" });
+      if (reason === "time") toast("Time is up, submitting your answers…", { icon: "⏰" });
       if (reason === "terminated")
-        toast.error("Too many violations — your assessment has been terminated.", { duration: 6000 });
+        toast.error("Too many violations. Your assessment has been terminated.", { duration: 6000 });
       try {
         const { data } = await axios.post(`${base}/submit`, {
           mcq: saved.mcq,
@@ -430,7 +430,7 @@ const AssessmentPage = () => {
         </div>
         <p className={cn("mt-3 font-medium", passed ? "text-green-600" : "text-muted-foreground")}>
           {passed
-            ? "🎉 You cleared the assessment! Your interview has been scheduled — check your email for the date, time and link."
+            ? "🎉 You cleared the assessment! Your interview has been scheduled. Check your email for the date, time and link."
             : "Thank you for taking the assessment. We've emailed you the result."}
         </p>
 
@@ -520,7 +520,7 @@ const AssessmentPage = () => {
           <li>
             <b className="text-foreground">Proctoring rules:</b> camera on with only your face
             visible, stay in full-screen, no tab switching, no copy/paste. You get{" "}
-            <b className="text-foreground">3 warnings</b> — the next violation ends the test.
+            <b className="text-foreground">3 warnings</b>: the next violation ends the test.
           </li>
         </ul>
 

@@ -95,7 +95,7 @@ export const brandLayout = (o: LayoutOptions) => {
       <a href="${esc(url)}" style="text-decoration:none">
       ${
         logo
-          ? `<img src="${esc(logo)}" width="230" alt="HireHeaven — Jobs • Skills • Career Growth" style="display:block;width:230px;max-width:75%;height:auto;border:0">`
+          ? `<img src="${esc(logo)}" width="230" alt="HireHeaven: Jobs • Skills • Career Growth" style="display:block;width:230px;max-width:75%;height:auto;border:0">`
           : `<span style="font-size:26px;font-weight:800;color:#0f172a">Hire<span style="color:#4c1d95">Heaven</span></span>`
       }
       </a>
@@ -130,7 +130,7 @@ export const brandLayout = (o: LayoutOptions) => {
   <a href="${esc(url)}/resume-analyzer" style="color:#4f46e5;text-decoration:none;font-weight:600">AI Resume Analyzer</a>
   <br><br>
   ${o.footerNote ? `${o.footerNote}<br>` : ""}
-  This is an automated message — please do not reply to this email.<br>
+  This is an automated message. Please do not reply to this email.<br>
   © ${new Date().getFullYear()} HireHeaven · Jobs • Skills • Career Growth
 </td></tr>
 

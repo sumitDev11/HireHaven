@@ -35,15 +35,15 @@ export const applicationStatusUpdateTemplate = (o: {
       return brandLayout({
         preheader: `Congratulations! You've been selected for ${o.jobTitle}.`,
         badge: { label: "Hired", color: "#16a34a" },
-        heading: `🎉 Congratulations — you're hired!`,
+        heading: `🎉 Congratulations, you're hired!`,
         greetingName: o.name,
         body: `
-<p style="margin:0 0 12px">We're delighted to tell you that you have been <b>selected</b> for the role of <b>${job}</b>. This is a big achievement — well done!</p>
+<p style="margin:0 0 12px">We're delighted to tell you that you have been <b>selected</b> for the role of <b>${job}</b>. This is a big achievement. Well done!</p>
 ${details('<span style="color:#16a34a">Hired ✅</span>')}
 ${stepsList("What happens next", [
   "The recruiter will contact you directly with your <b>offer letter</b>, salary details and joining date.",
   "Keep an eye on your inbox (and spam folder) and your phone for their message.",
-  "Have your documents ready — ID proof, education certificates and previous employment records, if any.",
+  "Have your documents ready: ID proof, education certificates and previous employment records, if any.",
 ])}
 ${callout("We wish you a fantastic start in your new role. Thank you for choosing HireHeaven! 🚀", "#16a34a", "#f0fdf4")}`,
         cta: { label: "View my applications", url: `${site()}/account` },
@@ -62,10 +62,10 @@ ${callout("We wish you a fantastic start in your new role. Thank you for choosin
 ${details('<span style="color:#dc2626">Not selected</span>')}
 ${stepsList("Keep going", [
   "Use our <b>AI Resume Analyzer</b> to strengthen your resume for the next opportunity.",
-  "Apply to roles that closely match your skills — check the job description keywords.",
+  "Apply to roles that closely match your skills. Check the job description keywords.",
   "Keep your profile and skills updated so recruiters can discover you.",
 ])}
-${callout("A \"no\" today is not a \"no\" forever. The right role is out there — keep applying! 💪", "#16a34a", "#f0fdf4")}`,
+${callout("A \"no\" today is not a \"no\" forever. The right role is out there. Keep applying! 💪", "#16a34a", "#f0fdf4")}`,
         cta: { label: "Browse more jobs", url: `${site()}/jobs` },
         footerNote,
       });
@@ -80,7 +80,7 @@ ${callout("A \"no\" today is not a \"no\" forever. The right role is out there �
 <p style="margin:0 0 12px">Good news! The recruiter has <b>shortlisted</b> your application for <b>${job}</b>.</p>
 ${details('<span style="color:#4f46e5">Shortlisted</span>')}
 ${stepsList("What happens next", [
-  "Watch your inbox — the next round details (assessment or interview) will be sent to you by email.",
+  "Watch your inbox. The next round details (assessment or interview) will be sent to you by email.",
   "You can also track your progress any time under <b>My Account → Your Applied Jobs</b>.",
 ])}`,
         cta: { label: "Track my application", url: `${site()}/account` },

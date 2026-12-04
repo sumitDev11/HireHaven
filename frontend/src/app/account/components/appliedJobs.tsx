@@ -171,7 +171,7 @@ const AppliedJobs: React.FC<AppliedJobsProps> = ({ applications }) => {
                 {/* next step */}
                 {a.status === "Shortlisted" && a.oa_token && (
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-gradient-to-r from-indigo-50 to-violet-50 dark:from-indigo-500/10 dark:to-violet-500/10 p-3">
-                    <p className="text-sm font-medium">🎉 You&apos;re shortlisted — complete the online assessment.</p>
+                    <p className="text-sm font-medium">🎉 You&apos;re shortlisted! Complete the online assessment.</p>
                     <Link
                       href={`/assessment/${a.oa_token}`}
                       className="hh-shine inline-flex h-9 items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 text-sm font-semibold text-white"
@@ -182,7 +182,7 @@ const AppliedJobs: React.FC<AppliedJobsProps> = ({ applications }) => {
                 )}
                 {a.status === "OA Passed" && a.interview_token && (
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-teal-50 dark:bg-teal-500/10 p-3">
-                    <p className="text-sm font-medium">✅ You cleared the assessment — choose your interview time.</p>
+                    <p className="text-sm font-medium">✅ You cleared the assessment! Choose your interview time.</p>
                     <Link
                       href={`/interview/${a.interview_token}`}
                       className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-teal-600 px-4 text-sm font-semibold text-white hover:bg-teal-700"
@@ -216,7 +216,7 @@ const AppliedJobs: React.FC<AppliedJobsProps> = ({ applications }) => {
         <EmptyState
           icon={Briefcase}
           title="No applications yet"
-          text="Find a role you like and apply in one click — you can track every step here."
+          text="Find a role you like and apply in one click. You can track every step here."
           action={
             <Link
               href="/jobs"

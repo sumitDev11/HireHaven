@@ -72,7 +72,7 @@ const HiringSettings = ({ job, onSaved }: { job: Job; onSaved: (j: Job) => void 
     }
     if (!created.length) return toast.error("No future slots fit in that range");
     setSlots((s) => [...new Set([...s, ...created])].sort());
-    toast.success(`${created.length} slot${created.length > 1 ? "s" : ""} added — remember to save`);
+    toast.success(`${created.length} slot${created.length > 1 ? "s" : ""} added. Remember to save`);
   };
 
   const save = async () => {
@@ -273,7 +273,7 @@ const HiringSettings = ({ job, onSaved }: { job: Job; onSaved: (j: Job) => void 
               </div>
             ) : (
               <p className="mt-3 text-xs text-muted-foreground">
-                No custom slots — interviews are auto-scheduled in default working hours:
+                No custom slots. Interviews are auto-scheduled in default working hours:
                 Mon–Fri, 10 AM–1 PM and 2–5 PM (IST). Add slots to use your own times instead.
               </p>
             )}

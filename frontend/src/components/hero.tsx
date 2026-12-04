@@ -135,7 +135,7 @@ const Hero = () => {
 
             <p className="animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300 fill-mode-both mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
               Apply in one click. Our AI matches your resume, runs a fair online assessment and
-              books your interview automatically — so you hear back in days, not weeks.
+              books your interview automatically, so you hear back in days, not weeks.
             </p>
 
             {/* search */}
@@ -237,7 +237,7 @@ const Hero = () => {
               <span aria-hidden className="hh-float absolute right-[30%] bottom-[3%] h-2.5 w-2.5 rounded-full bg-violet-500 shadow-[0_0_12px_rgba(139,92,246,0.9)]" style={{ "--z": "30px", animationDelay: "-2s" } as React.CSSProperties} />
               <Sparkles aria-hidden size={22} className="hh-float absolute left-[48%] top-[3%] text-indigo-400" style={{ "--z": "40px", animationDelay: "-4s" } as React.CSSProperties} />
 
-              {/* the full original image — never cropped or covered in the middle */}
+              {/* the full original image, never cropped or covered in the middle */}
               <Image
                 src="/hero-image1.webp"
                 alt="Happy job seeker celebrating after finding a perfect job"

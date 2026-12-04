@@ -26,12 +26,12 @@ ${detailsBox([
   ],
 ])}
 ${stepsList("How to reset", [
-  "Click <b>Reset Password</b> below — it opens the HireHeaven website.",
+  "Click <b>Reset Password</b> below. It opens the HireHeaven website.",
   "Enter your new password twice and click <b>Reset Password</b>.",
   "Sign in with your new password.",
 ])}
 ${callout(
-  "🛡️ <b>Didn't request this?</b> You can safely ignore this email — your password will not change. For your security, never share this link with anyone. HireHeaven will never ask for your password.",
+  "🛡️ <b>Didn't request this?</b> You can safely ignore this email. Your password will not change. For your security, never share this link with anyone. HireHeaven will never ask for your password.",
   "#d97706",
   "#fffbeb"
 )}`,

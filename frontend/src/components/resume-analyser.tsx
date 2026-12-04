@@ -245,7 +245,7 @@ const ResumeAnalyzer = () => {
                 </GradientButton>
                 {loading && (
                   <p className="mt-3 text-center text-xs text-muted-foreground">
-                    Reading formatting, keywords and structure — this usually takes 10–30 seconds.
+                    Reading formatting, keywords and structure. This usually takes 10–30 seconds.
                   </p>
                 )}
               </>

@@ -1,7 +1,7 @@
 "use client";
 /**
  * OA proctoring: camera + face detection (MediaPipe, runs fully in the
- * browser — no video leaves the device), tab-switch / full-screen /
+ * browser, no video leaves the device), tab-switch / full-screen /
  * copy-paste monitoring, and warning reports to the server.
  */
 import { useCallback, useEffect, useRef, useState } from "react";

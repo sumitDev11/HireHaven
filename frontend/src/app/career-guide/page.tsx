@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 
 const features = [
-  { icon: Target, title: "Personalised job matches", description: "Career paths tailored to the skills you already have — not generic advice.", tone: "from-violet-500 to-purple-600" },
+  { icon: Target, title: "Personalised job matches", description: "Career paths tailored to the skills you already have, not generic advice.", tone: "from-violet-500 to-purple-600" },
   { icon: TrendingUp, title: "Skill-gap analysis", description: "See exactly which skills to learn next to unlock better roles.", tone: "from-fuchsia-500 to-pink-600" },
   { icon: BookOpen, title: "Learning roadmap", description: "A step-by-step plan explaining why and how to learn each skill.", tone: "from-indigo-500 to-blue-600" },
   { icon: Sparkles, title: "Instant AI insights", description: "A full career breakdown in seconds, powered by AI.", tone: "from-amber-400 to-orange-500" },

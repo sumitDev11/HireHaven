@@ -10,7 +10,7 @@ const features = [
   {
     icon: ScanSearch,
     title: "AI resume screening",
-    text: "Every resume is matched to the job description in seconds — fair and consistent.",
+    text: "Every resume is matched to the job description in seconds, fair and consistent.",
     tone: "from-blue-500 to-indigo-600",
   },
   {
@@ -28,7 +28,7 @@ const features = [
   {
     icon: LineChart,
     title: "Track every step",
-    text: "See exactly where each application stands — from applied to hired.",
+    text: "See exactly where each application stands, from applied to hired.",
     tone: "from-amber-400 to-orange-500",
   },
 ];
@@ -49,7 +49,7 @@ const WhyChooseUs = () => {
               icon={Sparkles}
               title="The smarter way to"
               highlight="get hired"
-              subtitle="HireHeaven connects ambitious job seekers with trusted employers — and automates the slow parts of hiring with AI."
+              subtitle="HireHeaven connects ambitious job seekers with trusted employers, and automates the slow parts of hiring with AI."
             />
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">

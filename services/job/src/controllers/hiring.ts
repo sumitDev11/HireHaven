@@ -168,7 +168,7 @@ export const rescheduleInterview = TryCatch(async (req: AuthenticatedRequest, re
 
   sendMail(
     app.applicant_email,
-    `${oldIso ? "🔄 Interview rescheduled" : "📅 Interview scheduled"}: ${fmtShort(newIso)} — ${job.title}`,
+    `${oldIso ? "🔄 Interview rescheduled" : "📅 Interview scheduled"}: ${fmtShort(newIso)} | ${job.title}`,
     interviewRescheduledEmail({
       name: app.candidate_name,
       company: app.company_name,
@@ -182,7 +182,7 @@ export const rescheduleInterview = TryCatch(async (req: AuthenticatedRequest, re
   );
 
   res.json({
-    message: oldIso ? "Interview rescheduled — candidate notified by email" : "Interview scheduled — candidate notified by email",
+    message: oldIso ? "Interview rescheduled. Candidate notified by email" : "Interview scheduled. Candidate notified by email",
     application: updated,
   });
 });
@@ -609,14 +609,14 @@ export const bookInterview = TryCatch(async (req, res) => {
   };
   sendMail(
     app.applicant_email,
-    `📅 Interview scheduled: ${fmtShort(slotIso)} — ${app.title}`,
+    `📅 Interview scheduled: ${fmtShort(slotIso)} | ${app.title}`,
     interviewRescheduledEmail({ ...mail, name: app.candidate_name, oldIso: null, newIso: slotIso })
   );
 
   if (app.recruiter_email) {
     sendMail(
       app.recruiter_email,
-      `📅 Interview scheduled: ${app.candidate_name || app.applicant_email} — ${app.title}`,
+      `📅 Interview scheduled: ${app.candidate_name || app.applicant_email} | ${app.title}`,
       interviewScheduledEmail({
         ...mail,
         whenIso: slotIso,
