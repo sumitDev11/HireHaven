@@ -1,8 +1,6 @@
 "use client";
 import {
   ArrowRight,
-  BadgeCheck,
-  CalendarCheck,
   ClipboardCheck,
   MapPin,
   Search,
@@ -263,32 +261,6 @@ const Hero = () => {
                   <div>
                     <p className="text-[10px] text-muted-foreground">AI resume match</p>
                     <p className="text-sm font-extrabold text-indigo-600 dark:text-indigo-400">92% match</p>
-                  </div>
-                </div>
-              </CornerCard>
-
-              {/* top-right: hired */}
-              <CornerCard className="right-0 -top-1 sm:-right-4" z={100} delay="-2s">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg shadow-emerald-500/40">
-                    <BadgeCheck size={18} />
-                  </span>
-                  <div>
-                    <p className="text-[10px] text-muted-foreground">Application status</p>
-                    <p className="text-sm font-bold text-emerald-600 dark:text-emerald-400">Hired 🎉</p>
-                  </div>
-                </div>
-              </CornerCard>
-
-              {/* bottom-left: interview */}
-              <CornerCard className="-left-3 bottom-0 hidden sm:block sm:-left-8" z={90} delay="-4s">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-300">
-                    <CalendarCheck size={17} />
-                  </span>
-                  <div>
-                    <p className="text-[10px] text-muted-foreground">Interview scheduled</p>
-                    <p className="text-sm font-bold">Fri · 10:00 AM</p>
                   </div>
                 </div>
               </CornerCard>

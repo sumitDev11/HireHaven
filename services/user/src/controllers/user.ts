@@ -90,7 +90,8 @@ export const updateProfilePic = TryCatch(
       {
         buffer: fileBuffer.content,
         public_id: oldPublicId,
-      }
+      },
+      { headers: { "x-internal-mail-key": process.env.INTERNAL_MAIL_KEY || "" } }
     );
 
     const [updatedUser] = await sql`
@@ -119,7 +120,7 @@ export const deleteProfilePic = TryCatch(
     if (user.profile_pic_public_id) {
       await axios.post(`${process.env.UPLOAD_SERVICE}/api/utils/delete`, {
         public_id: user.profile_pic_public_id,
-      });
+      }, { headers: { "x-internal-mail-key": process.env.INTERNAL_MAIL_KEY || "" } });
     }
 
     const [updatedUser] = await sql`
@@ -159,7 +160,8 @@ export const updateResume = TryCatch(async (req: AuthenticatedRequest, res) => {
     {
       buffer: fileBuffer.content,
       public_id: oldPublicId,
-    }
+    },
+    { headers: { "x-internal-mail-key": process.env.INTERNAL_MAIL_KEY || "" } }
   );
 
   const [updatedUser] = await sql`

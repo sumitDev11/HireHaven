@@ -3,7 +3,31 @@ import cloudinary from "cloudinary";
 
 const router = express.Router();
 
-router.post("/upload", async (req, res) => {
+/** Upload/delete are only called by our own backend services (never the browser). */
+const internalOnly: express.RequestHandler = (req, res, next) => {
+  const key = process.env.INTERNAL_MAIL_KEY;
+  if (!key || req.get("x-internal-mail-key") !== key) {
+    res.status(401).json({ message: "Unauthorized" });
+    return;
+  }
+  next();
+};
+
+/** Only proxy files stored in our own Cloudinary account (prevents open-proxy abuse). */
+const isOwnCloudinaryUrl = (raw: string) => {
+  try {
+    const u = new URL(raw);
+    return (
+      u.protocol === "https:" &&
+      u.hostname === "res.cloudinary.com" &&
+      u.pathname.startsWith(`/${process.env.CLOUD_NAME}/`)
+    );
+  } catch {
+    return false;
+  }
+};
+
+router.post("/upload", internalOnly, async (req, res) => {
   try {
     const { buffer, public_id } = req.body;
 
@@ -29,7 +53,7 @@ router.post("/upload", async (req, res) => {
   }
 });
 
-router.post("/delete", async (req, res) => {
+router.post("/delete", internalOnly, async (req, res) => {
   try {
     const { public_id } = req.body;
 
@@ -53,8 +77,11 @@ router.get("/download", async (req, res) => {
     if (!url || typeof url !== "string") {
       return res.status(400).json({ message: "URL parameter required" });
     }
+    if (!isOwnCloudinaryUrl(url)) {
+      return res.status(400).json({ message: "Invalid file URL" });
+    }
 
-    const response = await fetch(url);
+    const response = await fetch(url, { redirect: "error" });
     if (!response.ok) {
       return res.status(502).json({ message: "Failed to fetch file from storage" });
     }

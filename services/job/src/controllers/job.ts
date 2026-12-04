@@ -52,7 +52,8 @@ export const createCompany = TryCatch(
 
     const { data } = await axios.post(
       `${process.env.UPLOAD_SERVICE}/api/utils/upload`,
-      { buffer: fileBuffer.content }
+      { buffer: fileBuffer.content },
+      { headers: { "x-internal-mail-key": process.env.INTERNAL_MAIL_KEY || "" } }
     );
 
     const [newCompany] =

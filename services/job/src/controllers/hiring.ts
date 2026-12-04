@@ -244,7 +244,10 @@ const uploadSnapshot = async (dataUrl: unknown): Promise<string | null> => {
   try {
     const r = await fetch(`${process.env.UPLOAD_SERVICE}/api/utils/upload`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "x-internal-mail-key": process.env.INTERNAL_MAIL_KEY || "",
+      },
       body: JSON.stringify({ buffer: dataUrl }),
     });
     if (!r.ok) return null;
