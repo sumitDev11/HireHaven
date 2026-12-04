@@ -8,6 +8,7 @@ import Cookies from "js-cookie";
 import { ArrowRight, Lock, Mail } from "lucide-react";
 import Link from "next/link";
 import Loading from "@/components/loading";
+import GoogleButton, { OrDivider } from "@/components/google-button";
 import AuthShell, {
   AuthButton,
   AuthField,
@@ -77,6 +78,12 @@ const LoginPage = () => {
       panelText="Find jobs that match your skills, track every application, and get hired faster with AI-powered tools."
       panelCta={{ label: "Browse jobs", href: "/jobs" }}
     >
+      {process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID && (
+        <>
+          <GoogleButton text="signin_with" />
+          <OrDivider label="or sign in with email" />
+        </>
+      )}
       <form onSubmit={submitHandler} className="space-y-5">
         <AuthField
           id="email"

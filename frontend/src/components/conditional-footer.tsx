@@ -9,6 +9,7 @@ const HIDDEN_PREFIXES = [
   "/register",
   "/forgot",
   "/reset",
+  "/complete-profile",
   "/assessment",
   "/interview",
   "/jobs", // jobs list + job details

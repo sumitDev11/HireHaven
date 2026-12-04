@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import Loading from "@/components/loading";
+import GoogleButton, { OrDivider } from "@/components/google-button";
 import AuthShell, {
   AuthButton,
   AuthField,
@@ -123,6 +124,12 @@ const RegisterPage = () => {
       panelText="Job seekers find the right roles with AI resume analysis. Recruiters post jobs and manage applicants in one place."
       panelCta={{ label: "Learn more", href: "/about" }}
     >
+      {process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID && (
+        <>
+          <GoogleButton text="signup_with" />
+          <OrDivider label="or sign up with email" />
+        </>
+      )}
       <form onSubmit={submitHandler} className="space-y-5">
         {/* Role picker */}
         <div className="space-y-1.5">
