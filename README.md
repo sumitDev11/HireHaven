@@ -643,7 +643,7 @@ This project is designed to run entirely on **free tiers**:
 - Skill assessment quizzes with certificates
 - Company-side analytics dashboard (applicant funnels, time-to-hire)
 - Salary prediction based on skills + location
-- Push notifications for application status changes
+- Push notifications for application status change
 
 ## License
 
